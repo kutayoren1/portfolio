@@ -1370,8 +1370,14 @@ button {
 
 .career-drawer-clip {
   overflow: hidden;
-  padding: 10px 4px 20px;
-  margin: 0 -4px;
+  padding: 0 28px;
+  margin: 0 -28px;
+  transition: padding 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.career-drawer-wrap.is-open .career-drawer-clip {
+  padding: 12px 28px 34px;
+  margin: 0 -28px -18px;
 }
 
 .career-drawer {
@@ -1385,7 +1391,9 @@ button {
     rgba(99, 102, 241, 0.08) 0%,
     rgba(24, 27, 36, 0) 45%
   );
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
+  box-shadow:
+    0 14px 28px -10px rgba(0, 0, 0, 0.52),
+    0 4px 12px -4px rgba(0, 0, 0, 0.28);
 }
 
 .career-drawer__pointer {
@@ -3886,7 +3894,13 @@ button {
   }
 
   .career-drawer-clip {
-    padding-top: 0;
+    padding: 0 12px;
+    margin: 0 -12px;
+  }
+
+  .career-drawer-wrap.is-open .career-drawer-clip {
+    padding: 4px 12px 24px;
+    margin: 0 -12px -12px;
   }
 
   .projects {
