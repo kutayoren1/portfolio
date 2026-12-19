@@ -3843,8 +3843,6 @@ button {
 
   .about-profile {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    justify-items: center;
   }
 
   .bio-card {
@@ -3852,11 +3850,7 @@ button {
   }
 
   .avatar-figure {
-    margin-left: 0;
-  }
-
-  .avatar-figure__img {
-    width: 175px;
+    display: none;
   }
 
   .impact-grid {
