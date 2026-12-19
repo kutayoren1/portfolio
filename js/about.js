@@ -33,6 +33,7 @@
 
   /* Interactive Horizontal Chronological Career Path */
   const careerPath = document.getElementById("career-path");
+  const careerNodesWrap = careerPath?.querySelector(".career-nodes");
   const careerNodes = Array.from(document.querySelectorAll(".career-node"));
   const careerPanels = Array.from(document.querySelectorAll(".career-panel"));
   const drawerWrap = document.getElementById("career-drawer-wrap");
@@ -44,6 +45,25 @@
   const closeBtns = Array.from(document.querySelectorAll("[data-career-close]"));
 
   let activeExpIndex = -1;
+  let closeDockTimer = null;
+
+  /* Place detail drawer right below the selected card on mobile / below active row on tablet */
+  function positionCareerDrawer(index) {
+    if (!careerPath || !drawerWrap) return;
+
+    const width = window.innerWidth;
+    if (index >= 0 && careerNodesWrap && width <= 600 && careerNodes[index]) {
+      careerNodes[index].insertAdjacentElement("afterend", drawerWrap);
+    } else if (index >= 0 && careerNodesWrap && width <= 960 && careerNodes.length) {
+      const rowEndIdx = Math.min(
+        careerNodes.length - 1,
+        Math.floor(index / 2) * 2 + 1
+      );
+      careerNodes[rowEndIdx].insertAdjacentElement("afterend", drawerWrap);
+    } else if (drawerWrap.parentElement !== careerPath) {
+      careerPath.appendChild(drawerWrap);
+    }
+  }
 
   function syncPointerAndRail(index) {
     if (!careerPath || !railFill || !drawerPointer) return;
@@ -79,6 +99,13 @@
       return;
     }
 
+    if (closeDockTimer) {
+      clearTimeout(closeDockTimer);
+      closeDockTimer = null;
+    }
+
+    const wasOpen = activeExpIndex >= 0;
+    const prevParent = drawerWrap?.parentElement;
     activeExpIndex = index;
     const activeKey = careerNodes[index].getAttribute("data-exp");
 
@@ -96,7 +123,13 @@
       panel.hidden = !match;
     });
 
+    positionCareerDrawer(index);
+
     if (drawerWrap) {
+      if (!wasOpen || prevParent !== drawerWrap.parentElement) {
+        drawerWrap.classList.remove("is-open");
+        void drawerWrap.offsetHeight;
+      }
       drawerWrap.classList.add("is-open");
       drawerWrap.setAttribute("aria-hidden", "false");
     }
@@ -109,6 +142,23 @@
     if (nextBtn) nextBtn.disabled = index === careerNodes.length - 1;
 
     syncPointerAndRail(index);
+
+    // Keep tapped card comfortably visible below sticky topbar on mobile accordion shifts
+    if (window.innerWidth <= 960 && careerNodes[index]) {
+      requestAnimationFrame(() => {
+        const rect = careerNodes[index].getBoundingClientRect();
+        const topbarHeight = 76;
+        if (rect.top < topbarHeight || rect.top > window.innerHeight * 0.65) {
+          const targetY = window.scrollY + rect.top - topbarHeight - 12;
+          window.scrollTo({
+            top: Math.max(0, targetY),
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "auto"
+              : "smooth",
+          });
+        }
+      });
+    }
   }
 
   function closeCareerDrawer() {
@@ -123,6 +173,12 @@
     if (drawerWrap) {
       drawerWrap.classList.remove("is-open");
       drawerWrap.setAttribute("aria-hidden", "true");
+      if (closeDockTimer) clearTimeout(closeDockTimer);
+      closeDockTimer = setTimeout(() => {
+        if (activeExpIndex < 0 && careerPath && drawerWrap.parentElement !== careerPath) {
+          careerPath.appendChild(drawerWrap);
+        }
+      }, 340);
     }
 
     syncPointerAndRail(-1);
@@ -159,7 +215,10 @@
 
     window.addEventListener("resize", () => {
       if (activeExpIndex >= 0) {
+        positionCareerDrawer(activeExpIndex);
         syncPointerAndRail(activeExpIndex);
+      } else {
+        positionCareerDrawer(-1);
       }
     });
 
