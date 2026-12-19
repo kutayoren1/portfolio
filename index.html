@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alper Kutay Ören — Software Engineer</title>
+  <meta name="description" content="Alper Kutay Ören — METU Computer Engineering graduate &amp; full-stack Software Developer building production web, mobile, and AI platforms.">
+  <meta name="author" content="Alper Kutay Ören">
+  <meta name="theme-color" content="#0F1117">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alper Kutay Ören — Software Engineer">
+  <meta property="og:description" content="Personal engineering portfolio &amp; interactive assistant (KutAI). Explore work experience, FizyoCore, Wardrobe App, and get in touch.">
+  <meta property="og:image" content="/assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alper Kutay Ören — Software Engineer">
+  <meta name="twitter:description" content="METU Computer Engineering graduate &amp; full-stack Software Developer building production web, mobile, and AI platforms.">
+  <meta name="twitter:image" content="/assets/og-preview.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="#hero" class="topbar__brand" aria-label="Alper Kutay Ören">
+        <span class="topbar__brand-syntax" aria-hidden="true">&lt;</span><span class="topbar__brand-name">kutay</span><span class="topbar__brand-syntax" aria-hidden="true"> /&gt;</span>
+      </a>
+
+      <nav class="topbar__nav" aria-label="Primary navigation">
+        <ul class="topbar__list">
+          <li><a href="#about" class="topbar__link" data-i18n="nav.about">About</a></li>
+          <li><a href="#projects" class="topbar__link" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#contact" class="topbar__link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <span class="topbar__divider" aria-hidden="true"></span>
+
+        <button
+          type="button"
+          class="lang-btn"
+          id="lang-toggle"
+          aria-label="Switch language to Turkish"
+        >TR</button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+      <ul class="mobile-menu__list">
+        <li><a href="#about" class="mobile-menu__link topbar__link" data-i18n="nav.about">About</a></li>
+        <li><a href="#projects" class="mobile-menu__link topbar__link" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#contact" class="mobile-menu__link topbar__link" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section id="hero" class="hero" aria-label="Introduction and interactive assistant">
+      <div class="hero__backdrop" aria-hidden="true"></div>
+
+      <div class="hero__container">
+        <div class="hero__grid" id="hero-grid">
+          <div class="hero__intro">
+            <h1 class="hero__title" id="hero-title">
+              <span class="hero__title-white">Ask</span> <span class="hero__title-green">KutAI</span>
+            </h1>
+
+            <p class="hero__desc" data-i18n="hero.desc">
+              A personal engineering portfolio &amp; workspace. Scroll down to explore, or ask my assistant anything about my experience, projects, or an idea you want to build.
+            </p>
+
+            <div class="hero__shortcuts">
+              <span class="hero__shortcuts-label" data-i18n="hero.tryLabel">Ask something:</span>
+              <div class="hero__chips" role="group" aria-label="Suggested questions">
+                <button type="button" class="prompt-chip" data-prompt-key="chat.q1" data-i18n="chat.q1">Who is Kutay?</button>
+                <button type="button" class="prompt-chip" data-prompt-key="chat.q2" data-i18n="chat.q2">Tell me about FizyoCore</button>
+                <button type="button" class="prompt-chip" data-prompt-key="chat.q3" data-i18n="chat.q3">What is your tech stack?</button>
+                <button type="button" class="prompt-chip prompt-chip--accent" data-prompt-key="chat.q4" data-i18n="chat.q4">I have a project idea</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chatbot-shell" id="chatbot-shell">
+            <div class="chatbot" id="chatbot" role="region" aria-label="KutAI portfolio assistant">
+              <!-- Chatbot Header -->
+              <div class="chatbot__header">
+                <div class="chatbot__identity">
+                  <img
+                    src="assets/kutai-dog.webp"
+                    alt="KutAI"
+                    class="chatbot__avatar"
+                    width="42"
+                    height="42"
+                  >
+                  <strong class="chatbot__name">KutAI</strong>
+                </div>
+
+                <div class="chatbot__controls">
+                  <button
+                    type="button"
+                    class="chatbot__ctrl-btn"
+                    id="chat-reset-btn"
+                    title="Reset conversation"
+                    aria-label="Reset conversation"
+                    data-i18n="chat.btnReset"
+                  >Reset</button>
+                  <button
+                    type="button"
+                    class="chatbot__ctrl-btn"
+                    id="chat-expand-btn"
+                    title="Expand chat"
+                    aria-label="Toggle wide chat"
+                    aria-pressed="false"
+                  >&#x2922;</button>
+                </div>
+              </div>
+
+              <!-- Message Thread -->
+              <div class="chatbot__viewport" id="chat-viewport">
+                <div class="chatbot__messages" id="chat-messages" aria-live="polite"></div>
+              </div>
+
+              <!-- Composer Input -->
+              <form class="chatbot__composer" id="chat-form" autocomplete="off">
+                <div class="chatbot__input-row">
+                  <input
+                    type="text"
+                    id="chat-input"
+                    class="chatbot__input"
+                    maxlength="400"
+                    placeholder="Ask about Kutay, projects, or share a project idea..."
+                    data-i18n-placeholder="chat.placeholder"
+                    aria-label="Message input"
+                  >
+                  <button
+                    type="submit"
+                    class="chatbot__send-btn"
+                    id="chat-send-btn"
+                    aria-label="Send message"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="chatbot__footer">
+                  <span class="chatbot__footer-hint" data-i18n="chat.hintEnter">Press Enter to send</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll to about section">
+        <span class="hero__scroll-label" data-i18n="hero.scroll">Scroll</span>
+        <span class="hero__scroll-track" aria-hidden="true">
+          <span class="hero__scroll-runner"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- =====================================================
+         About Section
+         ===================================================== -->
+    <section id="about" class="section about" aria-labelledby="about-heading">
+      <div class="about__container">
+        <div class="about-intro-group reveal">
+          <header class="section-head">
+            <h2 id="about-heading" class="section-head__title" data-i18n="about.heading">
+              Hi, I'm Kutay.
+            </h2>
+          </header>
+
+          <!-- Personal Summary Card + Side-Leaning Waving Pixel Avatar -->
+          <div class="about-profile">
+            <div class="bio-card">
+              <div class="bio-card__identity">
+                <h3 class="bio-card__name">Alper Kutay Ören</h3>
+                <p class="bio-card__role" data-i18n="about.role">Computer Engineer</p>
+              </div>
+
+              <p class="bio-card__summary" data-i18n="about.summary">
+                Computer Engineering graduate (METU) and Software Developer with extensive hands-on experience across the full-stack web and mobile ecosystem, including React Native, React, TypeScript, Node.js, and ASP.NET Core. Proven track record of architecting and deploying production-level platforms to the Apple App Store, Google Play and cloud infrastructure.
+              </p>
+
+              <!-- Interactive Skills Matrix (category-only view, no "All") -->
+              <div class="skills-box">
+                <div class="skills-box__header">
+                  <span class="skills-box__title" data-i18n="about.skillsTitle">TECHNICAL STACK</span>
+                  <div class="skills-tabs" role="tablist" aria-label="Technical skill categories">
+                    <button type="button" class="skills-tab is-active" data-skill-cat="lang" role="tab" aria-selected="true" data-i18n="skills.lang">Languages</button>
+                    <button type="button" class="skills-tab" data-skill-cat="frontend" role="tab" aria-selected="false" data-i18n="skills.frontend">Mobile &amp; Web</button>
+                    <button type="button" class="skills-tab" data-skill-cat="backend" role="tab" aria-selected="false" data-i18n="skills.backend">Backend &amp; DB</button>
+                    <button type="button" class="skills-tab" data-skill-cat="cloud" role="tab" aria-selected="false" data-i18n="skills.cloud">Cloud &amp; AI</button>
+                  </div>
+                </div>
+
+                <div class="skills-tags" id="skills-tags" role="tabpanel">
+                  <span class="skill-tag" data-cat="lang">TypeScript</span>
+                  <span class="skill-tag" data-cat="lang">JavaScript</span>
+                  <span class="skill-tag" data-cat="lang">C#</span>
+                  <span class="skill-tag" data-cat="lang">Python</span>
+                  <span class="skill-tag" data-cat="lang">C / C++</span>
+                  <span class="skill-tag" data-cat="lang">Java</span>
+                  <span class="skill-tag" data-cat="lang">SQL</span>
+
+                  <span class="skill-tag" data-cat="frontend" hidden>React Native</span>
+                  <span class="skill-tag" data-cat="frontend" hidden>Expo</span>
+                  <span class="skill-tag" data-cat="frontend" hidden>React</span>
+                  <span class="skill-tag" data-cat="frontend" hidden>Vite</span>
+                  <span class="skill-tag" data-cat="frontend" hidden>HTML5 / CSS3</span>
+                  <span class="skill-tag" data-cat="frontend" hidden>jQuery</span>
+
+                  <span class="skill-tag" data-cat="backend" hidden>Node.js</span>
+                  <span class="skill-tag" data-cat="backend" hidden>ASP.NET Core</span>
+                  <span class="skill-tag" data-cat="backend" hidden>ASP.NET MVC</span>
+                  <span class="skill-tag" data-cat="backend" hidden>RESTful APIs</span>
+                  <span class="skill-tag" data-cat="backend" hidden>PostgreSQL</span>
+                  <span class="skill-tag" data-cat="backend" hidden>Neon Serverless</span>
+                  <span class="skill-tag" data-cat="backend" hidden>MS SQL Server</span>
+
+                  <span class="skill-tag" data-cat="cloud" hidden>AWS (EC2, RDS)</span>
+                  <span class="skill-tag" data-cat="cloud" hidden>Cloudflare R2</span>
+                  <span class="skill-tag" data-cat="cloud" hidden>RTSP Streaming</span>
+                  <span class="skill-tag" data-cat="cloud" hidden>OpenCV</span>
+                  <span class="skill-tag" data-cat="cloud" hidden>TensorFlow / PyTorch</span>
+                  <span class="skill-tag" data-cat="cloud" hidden>OpenGL / GLSL</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transparent Waving Pixel Avatar leaning against the right side of bio-card -->
+            <div class="avatar-figure">
+              <img
+                src="assets/avatar.webp"
+                alt="2D pixel art cartoon avatar of Alper Kutay Ören leaning against the card and waving hello"
+                class="avatar-figure__img"
+                width="205"
+                height="399"
+                loading="lazy"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================
+             Work Experience — Interactive Horizontal Career Path
+             ================================================= -->
+        <div class="about-block reveal">
+          <div class="block-header">
+            <div class="block-header__left">
+              <span class="block-header__code" aria-hidden="true">//</span>
+              <h3 class="block-header__title" data-i18n="exp.heading">Work Experience</h3>
+            </div>
+            <span class="block-header__count" data-i18n="exp.hint">CLICK A MILESTONE FOR DETAILS</span>
+          </div>
+
+          <div class="career-path" id="career-path">
+            <div class="career-nodes" role="tablist" aria-label="Chronological work experience">
+              <!-- 1. Turkcell Global Bilgi (2023) -->
+              <button
+                type="button"
+                class="career-node"
+                data-exp="gb"
+                data-index="0"
+                role="tab"
+                aria-selected="false"
+                aria-expanded="false"
+                aria-controls="career-drawer"
+              >
+                <span class="career-node__card">
+                  <span class="career-node__logo">
+                    <img src="assets/logos/turkcell-global-bilgi.svg" alt="Turkcell Global Bilgi logo" width="120" height="34" loading="lazy">
+                  </span>
+                  <span class="career-node__company">Turkcell Global Bilgi</span>
+                  <span class="career-node__role" data-i18n="exp.gb.role">Information Security Intern</span>
+                </span>
+                <span class="career-node__stem" aria-hidden="true"></span>
+                <span class="career-node__dot" aria-hidden="true"></span>
+              </button>
+
+              <!-- 2. Softtech Intern (2024) -->
+              <button
+                type="button"
+                class="career-node"
+                data-exp="softtech-intern"
+                data-index="1"
+                role="tab"
+                aria-selected="false"
+                aria-expanded="false"
+                aria-controls="career-drawer"
+              >
+                <span class="career-node__card">
+                  <span class="career-node__logo">
+                    <img src="assets/logos/softtech.svg" alt="Softtech logo" width="110" height="34" loading="lazy">
+                  </span>
+                  <span class="career-node__company">Softtech</span>
+                  <span class="career-node__role" data-i18n="exp.softtech.r2.role">Software Engineering Intern</span>
+                </span>
+                <span class="career-node__stem" aria-hidden="true"></span>
+                <span class="career-node__dot" aria-hidden="true"></span>
+              </button>
+
+              <!-- 3. Softtech Part-Time (2024–2025) -->
+              <button
+                type="button"
+                class="career-node"
+                data-exp="softtech-pt"
+                data-index="2"
+                role="tab"
+                aria-selected="false"
+                aria-expanded="false"
+                aria-controls="career-drawer"
+              >
+                <span class="career-node__card">
+                  <span class="career-node__logo">
+                    <img src="assets/logos/softtech.svg" alt="Softtech logo" width="110" height="34" loading="lazy">
+                  </span>
+                  <span class="career-node__company">Softtech</span>
+                  <span class="career-node__role" data-i18n="exp.softtech.r1.role">Part-Time Software Engineer</span>
+                </span>
+                <span class="career-node__stem" aria-hidden="true"></span>
+                <span class="career-node__dot" aria-hidden="true"></span>
+              </button>
+
+              <!-- 4. 10-11 (2026–Present) -->
+              <button
+                type="button"
+                class="career-node career-node--current"
+                data-exp="1011"
+                data-index="3"
+                role="tab"
+                aria-selected="false"
+                aria-expanded="false"
+                aria-controls="career-drawer"
+              >
+                <span class="career-node__card">
+                  <span class="career-node__logo">
+                    <img src="assets/logos/10-11.webp" alt="10-11 logo" width="108" height="34" loading="lazy">
+                  </span>
+                  <span class="career-node__company">10-11</span>
+                  <span class="career-node__role" data-i18n="exp.1011.role">Co-Founder</span>
+                </span>
+                <span class="career-node__stem" aria-hidden="true"></span>
+                <span class="career-node__dot career-node__dot--live" aria-hidden="true"></span>
+              </button>
+
+              <!-- Continuous Horizontal Chronological Rail -->
+              <div class="career-rail" aria-hidden="true">
+                <span class="career-rail__fill" id="career-rail-fill"></span>
+                <span class="career-rail__arrow"></span>
+              </div>
+            </div>
+
+            <!-- Smoothly Unfolding Detail Drawer -->
+            <div class="career-drawer-wrap" id="career-drawer-wrap" aria-hidden="true">
+              <div class="career-drawer-clip">
+                <div class="career-drawer" id="career-drawer" role="tabpanel">
+                  <span class="career-drawer__pointer" id="career-drawer-pointer" aria-hidden="true"></span>
+
+                  <!-- Panel 1: Turkcell Global Bilgi -->
+                  <article class="career-panel" data-panel="gb" hidden>
+                    <div class="exp-card__head">
+                      <div class="exp-card__brand">
+                        <div class="org-logo org-logo--wide">
+                          <img src="assets/logos/turkcell-global-bilgi.svg" alt="Turkcell Global Bilgi logo" width="120" height="34" loading="lazy">
+                        </div>
+                        <div class="exp-card__titles">
+                          <h4 class="exp-card__role" data-i18n="exp.gb.role">Information Security Intern</h4>
+                          <p class="exp-card__company">
+                            <strong>Turkcell Global Bilgi</strong>
+                            <span class="exp-card__dot" aria-hidden="true">&middot;</span>
+                            <span data-i18n="exp.gb.dept">Information Security Department</span>
+                          </p>
+                        </div>
+                      </div>
+                      <div class="career-panel__right">
+                        <span class="exp-date">07/2023 – 08/2023</span>
+                        <button type="button" class="career-close-btn" data-career-close aria-label="Close details">&times;</button>
+                      </div>
+                    </div>
+
+                    <ul class="exp-list">
+                      <li data-i18n="exp.gb.b1">Built RPA (Robotic Process Automation) software robots to streamline operational workflows.</li>
+                      <li data-i18n="exp.gb.b2">Researched enterprise information security principles and practices.</li>
+                    </ul>
+
+                    <div class="exp-card__foot">
+                      <div class="exp-tags">
+                        <span class="tech-pill">RPA</span>
+                        <span class="tech-pill" data-i18n="exp.gb.tagSec">Information Security</span>
+                        <span class="tech-pill" data-i18n="exp.gb.tagAuto">Process Automation</span>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Panel 2: Softtech Intern -->
+                  <article class="career-panel" data-panel="softtech-intern" hidden>
+                    <div class="exp-card__head">
+                      <div class="exp-card__brand">
+                        <div class="org-logo org-logo--wide">
+                          <img src="assets/logos/softtech.svg" alt="Softtech logo" width="110" height="34" loading="lazy">
+                        </div>
+                        <div class="exp-card__titles">
+                          <h4 class="exp-card__role" data-i18n="exp.softtech.r2.role">Software Engineering Intern</h4>
+                          <p class="exp-card__company">
+                            <strong>Softtech</strong>
+                            <span class="exp-card__dot" aria-hidden="true">&middot;</span>
+                            <span data-i18n="exp.softtech.dept">Corporate Applications – Micro Payment Channels</span>
+                          </p>
+                        </div>
+                      </div>
+                      <div class="career-panel__right">
+                        <span class="exp-date">08/2024 – 09/2024</span>
+                        <button type="button" class="career-close-btn" data-career-close aria-label="Close details">&times;</button>
+                      </div>
+                    </div>
+
+                    <ul class="exp-list">
+                      <li data-i18n="exp.softtech.r2.b1">Developed frontend features for live corporate websites using HTML, CSS, JavaScript and jQuery.</li>
+                      <li data-i18n="exp.softtech.r2.b2">Performed bug fixing on existing production websites to improve stability and user experience.</li>
+                    </ul>
+
+                    <div class="exp-card__foot">
+                      <div class="exp-tags">
+                        <span class="tech-pill">HTML5</span>
+                        <span class="tech-pill">CSS3</span>
+                        <span class="tech-pill">JavaScript</span>
+                        <span class="tech-pill">jQuery</span>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Panel 3: Softtech Part-Time -->
+                  <article class="career-panel" data-panel="softtech-pt" hidden>
+                    <div class="exp-card__head">
+                      <div class="exp-card__brand">
+                        <div class="org-logo org-logo--wide">
+                          <img src="assets/logos/softtech.svg" alt="Softtech logo" width="110" height="34" loading="lazy">
+                        </div>
+                        <div class="exp-card__titles">
+                          <h4 class="exp-card__role" data-i18n="exp.softtech.r1.role">Part-Time Software Engineer</h4>
+                          <p class="exp-card__company">
+                            <strong>Softtech</strong>
+                            <span class="exp-card__dot" aria-hidden="true">&middot;</span>
+                            <span data-i18n="exp.softtech.dept">Corporate Applications – Micro Payment Channels</span>
+                          </p>
+                        </div>
+                      </div>
+                      <div class="career-panel__right">
+                        <span class="exp-date">09/2024 – 12/2025</span>
+                        <button type="button" class="career-close-btn" data-career-close aria-label="Close details">&times;</button>
+                      </div>
+                    </div>
+
+                    <ul class="exp-list">
+                      <li data-i18n="exp.softtech.r1.b1">Worked as a full-stack developer, building both frontend and backend features of corporate web applications with C#, ASP.NET Core and ASP.NET MVC.</li>
+                      <li data-i18n="exp.softtech.r1.b2">Managed table relations and wrote optimized queries on Microsoft SQL Server databases.</li>
+                      <li data-i18n="exp.softtech.r1.b3">Tested and optimized live web applications for stability and performance using Git and Visual Studio.</li>
+                    </ul>
+
+                    <div class="exp-card__foot">
+                      <div class="exp-tags">
+                        <span class="tech-pill">C#</span>
+                        <span class="tech-pill">ASP.NET Core</span>
+                        <span class="tech-pill">ASP.NET MVC</span>
+                        <span class="tech-pill">MS SQL Server</span>
+                        <span class="tech-pill">Git</span>
+                      </div>
+                      <div class="exp-links">
+                        <a href="https://softtech.com.tr" target="_blank" rel="noopener noreferrer" class="ext-link">
+                          <span>softtech.com.tr</span><span aria-hidden="true">&#x2197;</span>
+                        </a>
+                        <a href="https://tibasesvakfi.org.tr" target="_blank" rel="noopener noreferrer" class="ext-link">
+                          <span>tibasesvakfi.org.tr</span><span aria-hidden="true">&#x2197;</span>
+                        </a>
+                        <a href="https://isemder.org.tr" target="_blank" rel="noopener noreferrer" class="ext-link">
+                          <span>isemder.org.tr</span><span aria-hidden="true">&#x2197;</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Panel 4: 10-11 -->
+                  <article class="career-panel" data-panel="1011" hidden>
+                    <div class="exp-card__head">
+                      <div class="exp-card__brand">
+                        <div class="org-logo org-logo--wide">
+                          <img src="assets/logos/10-11.webp" alt="10-11 logo" width="108" height="34" loading="lazy">
+                        </div>
+                        <div class="exp-card__titles">
+                          <h4 class="exp-card__role" data-i18n="exp.1011.role">Co-Founder</h4>
+                          <p class="exp-card__company">
+                            <strong>10-11</strong>
+                            <span class="exp-card__dot" aria-hidden="true">&middot;</span>
+                            <span data-i18n="exp.1011.dept">Football venue booking, match video streaming &amp; community platform</span>
+                          </p>
+                        </div>
+                      </div>
+                      <div class="career-panel__right">
+                        <span class="exp-date exp-date--live" data-i18n="exp.1011.date">03/2026 – Present</span>
+                        <button type="button" class="career-close-btn" data-career-close aria-label="Close details">&times;</button>
+                      </div>
+                    </div>
+
+                    <ul class="exp-list">
+                      <li data-i18n="exp.1011.b1">Co-founded the company and led end-to-end architecture and software development of a commercial football venue booking, match video streaming and community platform.</li>
+                      <li data-i18n="exp.1011.b2">Developed production-ready cross-platform mobile apps with React Native, Expo SDK 54 and TypeScript, published on the Apple App Store and Google Play.</li>
+                      <li data-i18n="exp.1011.b3">Built responsive web applications with React, Vite and CSS3, delivering rich UI/UX designs.</li>
+                      <li data-i18n="exp.1011.b4">Designed a scalable Node.js and Express RESTful API backend integrated with PostgreSQL (Prisma ORM, Neon Serverless DB) and Cloudflare R2 cloud object storage.</li>
+                      <li data-i18n="exp.1011.b5">Scaled the platform to 9 active venues and 400+ users, processing and publishing 100+ match recordings daily via automated RTSP ingestion and clip generation pipelines.</li>
+                    </ul>
+
+                    <div class="impact-grid" aria-label="10-11 platform scale highlights">
+                      <div class="impact-tile">
+                        <span class="impact-tile__value">9+</span>
+                        <span class="impact-tile__label" data-i18n="about.statVenues">Active Venues</span>
+                      </div>
+                      <div class="impact-tile">
+                        <span class="impact-tile__value">400+</span>
+                        <span class="impact-tile__label" data-i18n="about.statUsers">Active Users</span>
+                      </div>
+                      <div class="impact-tile">
+                        <span class="impact-tile__value">100+</span>
+                        <span class="impact-tile__label" data-i18n="about.statStreams">Daily Match Streams</span>
+                      </div>
+                      <div class="impact-tile">
+                        <span class="impact-tile__value">iOS · Android</span>
+                        <span class="impact-tile__label" data-i18n="about.statStores">Production Releases</span>
+                      </div>
+                    </div>
+
+                    <div class="exp-card__foot">
+                      <div class="exp-tags">
+                        <span class="tech-pill">React Native</span>
+                        <span class="tech-pill">Expo SDK 54</span>
+                        <span class="tech-pill">TypeScript</span>
+                        <span class="tech-pill">React / Vite</span>
+                        <span class="tech-pill">Node.js</span>
+                        <span class="tech-pill">PostgreSQL</span>
+                        <span class="tech-pill">Cloudflare R2</span>
+                        <span class="tech-pill">RTSP</span>
+                      </div>
+                      <div class="exp-links">
+                        <a href="https://10-11.com.tr" target="_blank" rel="noopener noreferrer" class="ext-link">
+                          <span>10-11.com.tr</span>
+                          <span aria-hidden="true">&#x2197;</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Drawer Chronological Navigation Bar -->
+                  <div class="career-drawer__nav">
+                    <button type="button" class="career-step-btn" id="career-prev-btn">
+                      <span aria-hidden="true">&larr;</span>
+                      <span data-i18n="exp.prev">Previous</span>
+                    </button>
+                    <span class="career-step-counter" id="career-step-counter">01 / 04</span>
+                    <button type="button" class="career-step-btn" id="career-next-btn">
+                      <span data-i18n="exp.next">Next</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================
+             Education — Single Unified Card
+             ================================================= -->
+        <div class="about-block reveal">
+          <div class="block-header">
+            <div class="block-header__left">
+              <span class="block-header__code" aria-hidden="true">//</span>
+              <h3 class="block-header__title" data-i18n="edu.heading">Education</h3>
+            </div>
+          </div>
+
+          <article class="edu-card">
+            <!-- University: METU -->
+            <div class="edu-entry">
+              <div class="cred-card__row">
+                <div class="edu-crest">
+                  <img src="assets/logos/Logo_of_METU.svg.webp" alt="Middle East Technical University logo" width="48" height="41" loading="lazy">
+                </div>
+                <div class="cred-card__row-body">
+                  <div class="cred-card__row-top">
+                    <h4 class="cred-card__title" data-i18n="edu.metu.school">Middle East Technical University</h4>
+                    <span class="exp-date">2020 – 2025</span>
+                  </div>
+                  <p class="cred-card__sub" data-i18n="edu.metu.degree">Computer Engineering · Northern Cyprus Campus, TRNC</p>
+                  <p class="cred-card__text" data-i18n="edu.metu.desc">
+                    Developed and tested software applications in Python, C/C++ and Java through algorithm-focused coursework and team projects.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <hr class="edu-divider">
+
+            <!-- High School: Beşiktaş Anatolian High School -->
+            <div class="edu-entry edu-entry--school">
+              <div class="cred-card__row">
+                <div class="edu-crest">
+                  <img src="assets/logos/besiktas-al.webp" alt="Beşiktaş Anatolian High School crest" width="42" height="60" loading="lazy">
+                </div>
+                <div class="cred-card__row-body">
+                  <div class="cred-card__row-top">
+                    <h4 class="cred-card__title" data-i18n="edu.bal.school">Beşiktaş Anatolian High School</h4>
+                    <span class="exp-date">2016 – 2020</span>
+                  </div>
+                  <p class="cred-card__sub" data-i18n="edu.bal.degree">High School Diploma · İstanbul, Turkey</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- =================================================
+             Certifications — Side-by-Side Grid
+             ================================================= -->
+        <div class="about-block reveal">
+          <div class="block-header">
+            <div class="block-header__left">
+              <span class="block-header__code" aria-hidden="true">//</span>
+              <h3 class="block-header__title" data-i18n="cert.heading">Certifications</h3>
+            </div>
+          </div>
+
+          <div class="certs-grid">
+            <!-- Coderspace -->
+            <article class="cred-card">
+              <div class="cred-card__head">
+                <div class="org-logo org-logo--banner">
+                  <img src="assets/logos/coderspace.svg" alt="Coderspace logo" width="142" height="32" loading="lazy">
+                </div>
+              </div>
+
+              <h4 class="cred-card__title" data-i18n="cert.cs.title">Coderspace Software &amp; Technology School</h4>
+              <p class="cred-card__sub" data-i18n="cert.cs.sub">
+                Comprehensive engineering curriculum across architecture, cloud, AI, and security.
+              </p>
+
+              <ul class="cert-modules">
+                <li data-i18n="cert.cs.m1">Backend &amp; Frontend Development Processes</li>
+                <li data-i18n="cert.cs.m2">Data Structures &amp; Algorithms</li>
+                <li data-i18n="cert.cs.m3">Microservices Architectures</li>
+                <li data-i18n="cert.cs.m4">DevOps Culture &amp; Cloud Infrastructures</li>
+                <li data-i18n="cert.cs.m5">Generative AI (LLMs) &amp; Data Science</li>
+                <li data-i18n="cert.cs.m6">Cybersecurity Fundamentals</li>
+              </ul>
+
+              <div class="cert-card__foot">
+                <a
+                  href="https://coderspace.io/sertifikalar/386265c3-fe4e-49a6-ad29-cdbe35a4bc38"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cert-btn"
+                >
+                  <span data-i18n="cert.view">View Certificate</span>
+                  <span aria-hidden="true">&#x2197;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Turkcell Geleceği Yazanlar -->
+            <article class="cred-card">
+              <div class="cred-card__head">
+                <div class="org-logo org-logo--banner">
+                  <img src="assets/logos/gelecegi-yazanlar.svg" alt="Turkcell Geleceği Yazanlar logo" width="150" height="32" loading="lazy">
+                </div>
+              </div>
+
+              <h4 class="cred-card__title">Turkcell Geleceği Yazanlar</h4>
+              <p class="cred-card__sub" data-i18n="cert.gy.sub">
+                Enterprise web development track with C# and the .NET ecosystem.
+              </p>
+
+              <div class="cert-badges">
+                <div class="cert-badge-row">
+                  <div class="cert-badge-row__info">
+                    <strong>ASP.NET Core MVC 101</strong>
+                    <span data-i18n="cert.gy.c1">Introduction to ASP.NET Core MVC, project structure fundamentals, and Model-View-Controller architecture</span>
+                  </div>
+                  <a
+                    href="https://gelecegiyazanlar.turkcell.com.tr/sertifika/075ff422ebcc4bdeb3e9b42d13ce5f9b"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cert-btn cert-btn--sm"
+                  >
+                    <span data-i18n="cert.view">View Certificate</span>
+                    <span aria-hidden="true">&#x2197;</span>
+                  </a>
+                </div>
+
+                <div class="cert-badge-row">
+                  <div class="cert-badge-row__info">
+                    <strong>ASP.NET Core MVC 201</strong>
+                    <span data-i18n="cert.gy.c2">Entity Framework Core fundamentals, connecting databases with EF Core and core CRUD operations</span>
+                  </div>
+                  <a
+                    href="https://gelecegiyazanlar.turkcell.com.tr/sertifika/90409b0bc26c4a129909247d58dcfb6e"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cert-btn cert-btn--sm"
+                  >
+                    <span data-i18n="cert.view">View Certificate</span>
+                    <span aria-hidden="true">&#x2197;</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Projects Section
+         ===================================================== -->
+    <section id="projects" class="section projects" aria-labelledby="projects-heading">
+      <div class="projects__backdrop" aria-hidden="true"></div>
+
+      <div class="projects__container">
+        <header class="projects__head reveal">
+          <div class="projects__head-left">
+            <div class="block-header__left">
+              <span class="block-header__code" aria-hidden="true">//</span>
+              <span class="contact__eyebrow" data-i18n="proj.eyebrow">Projects</span>
+            </div>
+            <h2 id="projects-heading" class="projects__title" data-i18n="proj.heading">
+              Selected work &amp; engineering builds.
+            </h2>
+          </div>
+          <span class="block-header__count" data-i18n="proj.hint">CLICK ANY PROJECT TO INSPECT</span>
+        </header>
+
+        <div class="projects-grid">
+          <!-- Flagship Card 01: FizyoCore -->
+          <article class="project-card-shell project-card-shell--featured reveal" id="fizyocore-shell">
+            <button
+              type="button"
+              class="project-card project-card--featured"
+              data-open-project="fizyocore"
+              aria-haspopup="dialog"
+              aria-controls="project-modal"
+            >
+              <div class="project-card__content">
+                <div class="project-card__meta">
+                  <img
+                    src="assets/projects/fizyocore/icon.webp"
+                    alt="FizyoCore app icon"
+                    class="project-card__app-icon"
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                  >
+                  <div class="project-card__titles">
+                    <h3 class="project-card__name">FizyoCore</h3>
+                    <p class="project-card__subtitle" data-i18n="proj.fc.subtitle">
+                      Clinic &amp; Session Management Mobile App
+                    </p>
+                  </div>
+                </div>
+
+                <p class="project-card__desc" data-i18n="proj.fc.cardDesc">
+                  Cross-platform mobile ecosystem for physiotherapy and clinical Pilates studios featuring 4 role-based panels, camera QR attendance check-in, body measurement trend charts, and automated PDF payout reporting.
+                </p>
+
+                <div class="project-card__foot">
+                  <div class="project-card__tags">
+                    <span class="project-tag">React Native</span>
+                    <span class="project-tag">Expo</span>
+                    <span class="project-tag">TypeScript</span>
+                    <span class="project-tag">PostgreSQL</span>
+                  </div>
+
+                  <span class="project-card__cta">
+                    <span data-i18n="proj.explore">Explore Details</span>
+                    <span class="project-card__cta-arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Dual Floating iPhone Stage Preview -->
+              <div class="project-card__stage" aria-hidden="true">
+                <div class="stage-phone stage-phone--back">
+                  <span class="stage-phone__island"></span>
+                  <img
+                    src="assets/projects/fizyocore/screen-03-trends.jpg"
+                    alt=""
+                    width="540"
+                    height="1170"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="stage-phone stage-phone--front">
+                  <span class="stage-phone__island"></span>
+                  <img
+                    src="assets/projects/fizyocore/screen-01-client-home.jpg"
+                    alt=""
+                    width="540"
+                    height="1170"
+                    loading="lazy"
+                  >
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <!-- Temporarily disabled until full project details arrive: SoccerMatch Scheduler
+          <article class="project-card-shell reveal">
+            <button
+              type="button"
+              class="project-card"
+              data-open-project="soccermatch"
+              aria-haspopup="dialog"
+              aria-controls="project-modal"
+            >
+              <div class="project-card__visual project-card__visual--cloud" aria-hidden="true">
+                <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="project-svg">
+                  <rect x="24" y="28" width="110" height="94" rx="10" stroke="rgba(243,244,246,0.16)" fill="#0F1117"></rect>
+                  <rect x="36" y="42" width="52" height="7" rx="3.5" fill="#6366F1"></rect>
+                  <rect x="36" y="57" width="84" height="5" rx="2.5" fill="rgba(243,244,246,0.22)"></rect>
+                  <rect x="36" y="72" width="84" height="16" rx="4" stroke="rgba(118,215,164,0.4)" fill="rgba(118,215,164,0.08)"></rect>
+                  <rect x="36" y="95" width="84" height="16" rx="4" stroke="rgba(99,102,241,0.4)" fill="rgba(99,102,241,0.1)"></rect>
+
+                  <path d="M134 75 H214" stroke="rgba(99,102,241,0.7)" stroke-width="1.6" stroke-dasharray="4 4"></path>
+                  <circle cx="174" cy="75" r="4" fill="#76D7A4"></circle>
+
+                  <rect x="214" y="24" width="122" height="44" rx="9" stroke="rgba(99,102,241,0.55)" fill="#0F1117"></rect>
+                  <circle cx="232" cy="46" r="5" fill="#76D7A4"></circle>
+                  <text x="245" y="50" fill="#F3F4F6" font-family="ui-monospace, monospace" font-size="11">AWS EC2</text>
+
+                  <rect x="214" y="82" width="122" height="44" rx="9" stroke="rgba(243,244,246,0.18)" fill="#0F1117"></rect>
+                  <circle cx="232" cy="104" r="5" fill="#6366F1"></circle>
+                  <text x="245" y="108" fill="#F3F4F6" font-family="ui-monospace, monospace" font-size="11">Amazon RDS</text>
+
+                  <path d="M275 68 V82" stroke="rgba(243,244,246,0.25)" stroke-width="1.5"></path>
+                </svg>
+              </div>
+
+              <div class="project-card__body">
+                <div class="project-card__top-row">
+                  <span class="project-card__category" data-i18n="proj.sm.cat">Cloud Web Application</span>
+                  <span class="project-card__index">02</span>
+                </div>
+
+                <h3 class="project-card__name">SoccerMatch Scheduler</h3>
+
+                <p class="project-card__desc" data-i18n="proj.sm.cardDesc">
+                  Cloud-backed web platform with authentication, interactive match scheduling, and player ranking dashboard deployed on Amazon EC2 and RDS.
+                </p>
+
+                <div class="project-card__foot">
+                  <div class="project-card__tags">
+                    <span class="project-tag">HTML / CSS</span>
+                    <span class="project-tag">JavaScript</span>
+                    <span class="project-tag">AWS EC2 &amp; RDS</span>
+                  </div>
+                  <span class="project-card__cta">
+                    <span data-i18n="proj.preview">Overview</span>
+                    <span class="project-card__cta-arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </div>
+            </button>
+          </article>
+          -->
+
+          <!-- Card 02: Wardrobe App -->
+          <article class="project-card-shell reveal">
+            <button
+              type="button"
+              class="project-card"
+              data-open-project="wardrobe"
+              aria-haspopup="dialog"
+              aria-controls="project-modal"
+            >
+              <div class="project-card__visual project-card__visual--ai" aria-hidden="true">
+                <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="project-svg">
+                  <rect x="40" y="22" width="112" height="106" rx="10" stroke="rgba(118,215,164,0.5)" stroke-dasharray="5 4" fill="#0F1117"></rect>
+                  <path d="M74 44 L96 36 L118 44 L126 68 L112 74 L112 112 L80 112 L80 74 L66 68 Z" stroke="#76D7A4" stroke-width="1.6" fill="rgba(118,215,164,0.1)"></path>
+                  <rect x="46" y="28" width="58" height="16" rx="4" fill="rgba(118,215,164,0.16)"></rect>
+                  <text x="53" y="39" fill="#76D7A4" font-family="ui-monospace, monospace" font-size="9">SEG 98.4%</text>
+
+                  <path d="M152 75 H208" stroke="rgba(99,102,241,0.7)" stroke-width="1.6" stroke-dasharray="4 4"></path>
+                  <circle cx="180" cy="75" r="4" fill="#6366F1"></circle>
+
+                  <rect x="208" y="26" width="114" height="98" rx="10" stroke="rgba(99,102,241,0.5)" fill="#0F1117"></rect>
+                  <text x="222" y="47" fill="#F3F4F6" font-family="ui-monospace, monospace" font-size="10">OUTFIT MATCH</text>
+                  <rect x="222" y="58" width="86" height="8" rx="4" fill="rgba(243,244,246,0.12)"></rect>
+                  <rect x="222" y="58" width="74" height="8" rx="4" fill="#6366F1"></rect>
+                  <rect x="222" y="76" width="86" height="8" rx="4" fill="rgba(243,244,246,0.12)"></rect>
+                  <rect x="222" y="76" width="64" height="8" rx="4" fill="#76D7A4"></rect>
+                  <rect x="222" y="94" width="86" height="8" rx="4" fill="rgba(243,244,246,0.12)"></rect>
+                  <rect x="222" y="94" width="54" height="8" rx="4" fill="rgba(99,102,241,0.65)"></rect>
+                </svg>
+              </div>
+
+              <div class="project-card__body">
+                <div class="project-card__top-row">
+                  <span class="project-card__category" data-i18n="proj.wd.cat">AI Mobile Application</span>
+                  <span class="project-card__index">02</span>
+                </div>
+
+                <h3 class="project-card__name">Wardrobe App</h3>
+
+                <p class="project-card__desc" data-i18n="proj.wd.cardDesc">
+                  AI-powered digital wardrobe assistant featuring IS-Net clothing segmentation and a Johannes Itten rule-based outfit recommendation engine.
+                </p>
+
+                <div class="project-card__foot">
+                  <div class="project-card__tags">
+                    <span class="project-tag">Python</span>
+                    <span class="project-tag">PyTorch (IS-Net)</span>
+                    <span class="project-tag">FastAPI / Flask</span>
+                  </div>
+                  <span class="project-card__cta">
+                    <span data-i18n="proj.explore">Explore Details</span>
+                    <span class="project-card__cta-arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Contact Section
+         ===================================================== -->
+    <section id="contact" class="section contact" aria-labelledby="contact-heading">
+      <div class="contact__backdrop" aria-hidden="true"></div>
+
+      <div class="contact__container">
+        <div class="contact__grid reveal">
+          <!-- Left Column: Direct Channels -->
+          <div class="contact__info">
+            <div class="block-header__left">
+              <span class="block-header__code" aria-hidden="true">//</span>
+              <span class="contact__eyebrow" data-i18n="contact.eyebrow">Contact</span>
+            </div>
+
+            <h2 id="contact-heading" class="contact__title" data-i18n="contact.title">
+              Let's build something together.
+            </h2>
+
+            <p class="contact__lead" data-i18n="contact.lead">
+              Reach out directly through any channel below, or drop a note in the form and it will land straight in my inbox.
+            </p>
+
+            <div class="contact-cards">
+              <!-- Email -->
+              <a href="mailto:alperkutay.oren@gmail.com" class="contact-item contact-item--link">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <span class="contact-item__body">
+                  <span class="contact-item__label" data-i18n="contact.labelMail">Mail</span>
+                  <span class="contact-item__value">alperkutay.oren@gmail.com</span>
+                </span>
+                <span class="contact-item__arrow" aria-hidden="true">&#x2197;</span>
+              </a>
+
+              <!-- Phone -->
+              <a href="tel:+905302742461" class="contact-item contact-item--link">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <span class="contact-item__body">
+                  <span class="contact-item__label" data-i18n="contact.labelPhone">Phone</span>
+                  <span class="contact-item__value">+90 530 274 24 61</span>
+                </span>
+                <span class="contact-item__arrow" aria-hidden="true">&#x2197;</span>
+              </a>
+
+              <!-- LinkedIn -->
+              <a
+                href="https://linkedin.com/in/kutayoren"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item contact-item--link"
+              >
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </span>
+                <span class="contact-item__body">
+                  <span class="contact-item__label">LinkedIn</span>
+                  <span class="contact-item__value">linkedin.com/in/kutayoren</span>
+                </span>
+                <span class="contact-item__arrow" aria-hidden="true">&#x2197;</span>
+              </a>
+
+              <!-- GitHub -->
+              <a
+                href="https://github.com/kutayoren1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item contact-item--link"
+              >
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                </span>
+                <span class="contact-item__body">
+                  <span class="contact-item__label">GitHub</span>
+                  <span class="contact-item__value">github.com/kutayoren1</span>
+                </span>
+                <span class="contact-item__arrow" aria-hidden="true">&#x2197;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Email Form -->
+          <div class="contact-form-shell" id="contact-form-shell">
+            <div class="contact-form-card">
+              <div class="contact-form-card__head">
+                <h3 class="contact-form-card__title" data-i18n="contact.formTitle">
+                  Let's talk about new projects and ideas.
+                </h3>
+              </div>
+
+              <form id="contact-form" class="contact-form" novalidate>
+                <!-- Honeypot spam trap -->
+                <input type="text" name="_honey" class="contact-honeypot" tabindex="-1" autocomplete="off">
+
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="contact-name" class="form-label">
+                      <span data-i18n="contact.fieldName">Full Name</span>
+                      <span class="form-required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="name"
+                      class="form-input"
+                      required
+                      autocomplete="name"
+                      placeholder="Your full name"
+                      data-i18n-placeholder="contact.phName"
+                    >
+                    <span class="form-error" data-error-for="name"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="contact-email" class="form-label">
+                      <span data-i18n="contact.fieldEmail">Email Address</span>
+                      <span class="form-required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      class="form-input"
+                      required
+                      autocomplete="email"
+                      placeholder="you@example.com"
+                      data-i18n-placeholder="contact.phEmail"
+                    >
+                    <span class="form-error" data-error-for="email"></span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-phone" class="form-label">
+                    <span data-i18n="contact.fieldPhone">Phone Number</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="contact-phone"
+                    name="phone"
+                    class="form-input"
+                    autocomplete="tel"
+                    placeholder="+90 5xx xxx xx xx"
+                    data-i18n-placeholder="contact.phPhone"
+                  >
+                  <span class="form-error" data-error-for="phone"></span>
+                </div>
+
+                <div class="form-field">
+                  <div class="form-label-row">
+                    <label for="contact-message" class="form-label">
+                      <span data-i18n="contact.fieldMessage">Message</span>
+                      <span class="form-required" aria-hidden="true">*</span>
+                    </label>
+                    <span class="form-char-count" id="contact-char-count">0 / 1000</span>
+                  </div>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    class="form-input form-textarea"
+                    rows="5"
+                    maxlength="1000"
+                    required
+                    placeholder="Tell me briefly about your project or idea..."
+                    data-i18n-placeholder="contact.phMessage"
+                  ></textarea>
+                  <span class="form-error" data-error-for="message"></span>
+                </div>
+
+                <div class="form-feedback" id="contact-feedback" role="status" aria-live="polite" hidden></div>
+
+                <div class="form-actions">
+                  <button type="submit" class="submit-btn" id="contact-submit-btn">
+                    <span class="submit-btn__label" data-i18n="contact.submit">Send Message</span>
+                    <span class="submit-btn__arrow" aria-hidden="true">&rarr;</span>
+                    <span class="submit-btn__spinner" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Success Confirmation State -->
+              <div class="contact-success" id="contact-success" hidden>
+                <div class="contact-success__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <h4 class="contact-success__title" data-i18n="contact.successTitle">Message sent!</h4>
+                <p class="contact-success__text" data-i18n="contact.successText">
+                  Thanks for reaching out. I've received your note and will get back to you soon.
+                </p>
+                <button type="button" class="cert-btn" id="contact-reset-btn" data-i18n="contact.sendAnother">
+                  Send another message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__copy">&copy; 2026 Alper Kutay Ören</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       Fullscreen Immersive Project Case-Study Modal
+       ===================================================== -->
+  <div
+    class="project-modal"
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-project-title"
+    hidden
+  >
+    <div class="project-modal__backdrop" data-modal-close></div>
+
+    <div class="project-modal__dialog">
+      <!-- Sticky Top Bar inside Modal -->
+      <header class="project-modal__header">
+        <div class="project-modal__identity">
+          <img
+            src="assets/projects/fizyocore/icon.webp"
+            alt=""
+            class="project-modal__icon"
+            id="modal-project-icon"
+            width="40"
+            height="40"
+          >
+          <div class="project-modal__titles">
+            <h3 id="modal-project-title" class="project-modal__title">FizyoCore</h3>
+            <p id="modal-project-subtitle" class="project-modal__subtitle"></p>
+          </div>
+        </div>
+
+        <div class="project-modal__actions">
+          <div class="project-modal__links" id="modal-project-links"></div>
+          <button
+            type="button"
+            class="project-modal__close"
+            id="modal-close-btn"
+            data-modal-close
+            aria-label="Close project details"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Rich Modal Body (FizyoCore Deep-Dive View) -->
+      <div class="project-modal__content" id="modal-view-fizyocore" hidden>
+        <div class="fc-showcase">
+          <!-- LEFT: Interactive Live iPhone Device Simulator -->
+          <div class="fc-device-pane">
+            <div class="fc-device-stage">
+              <button
+                type="button"
+                class="fc-nav-arrow fc-nav-arrow--prev"
+                id="fc-prev-screen"
+                aria-label="Previous screenshot"
+              >&larr;</button>
+
+              <div class="iphone-frame">
+                <div class="iphone-frame__bezel">
+                  <span class="iphone-frame__island" aria-hidden="true"></span>
+                  <div class="iphone-frame__screen">
+                    <img
+                      src="assets/projects/fizyocore/screen-01-client-home.jpg"
+                      alt="FizyoCore screenshot"
+                      id="fc-active-img"
+                      class="iphone-frame__img"
+                      width="540"
+                      height="1170"
+                    >
+                  </div>
+                  <span class="iphone-frame__home-bar" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="fc-nav-arrow fc-nav-arrow--next"
+                id="fc-next-screen"
+                aria-label="Next screenshot"
+              >&rarr;</button>
+            </div>
+
+            <div class="fc-caption-box">
+              <div class="fc-caption-box__head">
+                <strong id="fc-screen-title"></strong>
+                <span class="fc-caption-box__counter" id="fc-screen-counter">01 / 07</span>
+              </div>
+              <p id="fc-screen-caption"></p>
+            </div>
+
+            <div class="fc-thumbs" id="fc-thumbs" role="tablist" aria-label="FizyoCore screens"></div>
+          </div>
+
+          <!-- RIGHT: Engineering Case Study & Interactive Role Explorer -->
+          <div class="fc-details-pane">
+            <div class="fc-section">
+              <span class="fc-section__eyebrow" data-i18n="modal.fc.overviewLabel">OVERVIEW</span>
+              <p class="fc-lead" data-i18n="modal.fc.overview">
+                FizyoCore is an end-to-end cross-platform mobile platform designed and developed for physiotherapy and clinical Pilates studios. It connects studio administrators, physiotherapists, clients, and prospective visitors inside one unified React Native &amp; PostgreSQL application.
+              </p>
+
+              <div class="fc-stats-row">
+                <div class="fc-stat">
+                  <span class="fc-stat__val">4</span>
+                  <span class="fc-stat__lbl" data-i18n="modal.fc.statRoles">Role-Based Panels</span>
+                </div>
+                <div class="fc-stat">
+                  <span class="fc-stat__val">QR</span>
+                  <span class="fc-stat__lbl" data-i18n="modal.fc.statQr">Camera Attendance</span>
+                </div>
+                <div class="fc-stat">
+                  <span class="fc-stat__val">PDF</span>
+                  <span class="fc-stat__lbl" data-i18n="modal.fc.statPdf">Payout Reports</span>
+                </div>
+                <div class="fc-stat">
+                  <span class="fc-stat__val">iOS · Android</span>
+                  <span class="fc-stat__lbl" data-i18n="modal.fc.statPlatform">Cross-Platform</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Role Explorer (also syncs the iPhone screen!) -->
+            <div class="fc-section">
+              <div class="fc-section__head">
+                <span class="fc-section__eyebrow" data-i18n="modal.fc.rolesLabel">ROLE ARCHITECTURE</span>
+                <div class="fc-role-tabs" role="tablist" aria-label="Explore user roles">
+                  <button type="button" class="fc-role-tab is-active" data-fc-role="client" role="tab" aria-selected="true" data-i18n="modal.fc.roleClient">Client</button>
+                  <button type="button" class="fc-role-tab" data-fc-role="physio" role="tab" aria-selected="false" data-i18n="modal.fc.rolePhysio">Physiotherapist</button>
+                  <button type="button" class="fc-role-tab" data-fc-role="admin" role="tab" aria-selected="false" data-i18n="modal.fc.roleAdmin">Admin</button>
+                  <button type="button" class="fc-role-tab" data-fc-role="guest" role="tab" aria-selected="false" data-i18n="modal.fc.roleGuest">Discover</button>
+                </div>
+              </div>
+
+              <div class="fc-role-panel" id="fc-role-panel"></div>
+            </div>
+
+            <!-- Key Engineering Capabilities -->
+            <div class="fc-section">
+              <span class="fc-section__eyebrow" data-i18n="modal.fc.featuresLabel">KEY CAPABILITIES</span>
+              <div class="fc-feature-grid">
+                <div class="fc-feature-card">
+                  <h4 data-i18n="modal.fc.f1Title">Instant QR Code Attendance</h4>
+                  <p data-i18n="modal.fc.f1Desc">Built with Expo Camera and SVG QR generation. Clients scan their physiotherapist's screen to check in within seconds while package balances, remaining sessions, and make-up rights update automatically.</p>
+                </div>
+                <div class="fc-feature-card">
+                  <h4 data-i18n="modal.fc.f2Title">Body Measurements &amp; Trend Charts</h4>
+                  <p data-i18n="modal.fc.f2Desc">Tracks monthly weight and circumference metrics with interactive SVG trend charts, period-over-period deltas, and clinical progress notes.</p>
+                </div>
+                <div class="fc-feature-card">
+                  <h4 data-i18n="modal.fc.f3Title">Payout Engine &amp; PDF Exports</h4>
+                  <p data-i18n="modal.fc.f3Desc">Calculates physiotherapist session payouts automatically across individual and group classes, exporting formatted reports via Expo Print &amp; Sharing.</p>
+                </div>
+                <div class="fc-feature-card">
+                  <h4 data-i18n="modal.fc.f4Title">Calendar, Groups &amp; Auth</h4>
+                  <p data-i18n="modal.fc.f4Desc">Color-coded session calendars (attended, missed, make-up, scheduled), group class management, in-app notifications, and native Sign in with Apple.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rich Modal Body (Wardrobe App Interactive Case-Study View) -->
+      <div class="project-modal__content" id="modal-view-wardrobe" hidden>
+        <div class="fc-showcase wd-showcase">
+          <!-- LEFT: Zero-Scroll Interactive AI Lab (Segmentation Slider + Live Rule Engine) -->
+          <div class="fc-device-pane wd-lab-pane">
+            <!-- Lab Mode Switcher -->
+            <div class="wd-lab-switch" role="tablist" aria-label="Wardrobe interactive demos">
+              <button
+                type="button"
+                class="wd-lab-tab is-active"
+                data-wd-lab="segmentation"
+                role="tab"
+                aria-selected="true"
+                data-i18n="modal.wd.tabSeg"
+              >Segmentation</button>
+              <button
+                type="button"
+                class="wd-lab-tab"
+                data-wd-lab="recommendation"
+                role="tab"
+                aria-selected="false"
+                data-i18n="modal.wd.tabRec"
+              >Rule-Based Engine</button>
+            </div>
+
+            <!-- Lab View 1: Real IS-Net Before / After Comparison Slider -->
+            <div class="wd-lab-view" id="wd-lab-segmentation">
+              <div class="wd-compare-stage" id="wd-compare-stage" style="--split: 50%;">
+                <!-- Back Layer: Transparent IS-Net RGBA Output over Dark Checkerboard -->
+                <div class="wd-compare-after">
+                  <img
+                    src="assets/projects/wardrobe/seg-after.webp"
+                    alt="IS-Net segmented clothing RGBA cutout"
+                    class="wd-compare-img"
+                    width="600"
+                    height="800"
+                    draggable="false"
+                  >
+                  <span class="wd-compare-badge wd-compare-badge--after">IS-Net RGBA</span>
+                </div>
+
+                <!-- Front Clipped Layer: Original Raw Photo -->
+                <div class="wd-compare-before">
+                  <img
+                    src="assets/projects/wardrobe/seg-before.jpg"
+                    alt="Original uploaded clothing photo"
+                    class="wd-compare-img"
+                    width="600"
+                    height="800"
+                    draggable="false"
+                  >
+                  <span class="wd-compare-badge wd-compare-badge--before" data-i18n="modal.wd.origLabel">Original</span>
+                </div>
+
+                <!-- Glowing Vertical Divider & Handle -->
+                <div class="wd-compare-divider" aria-hidden="true">
+                  <span class="wd-compare-handle">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="7 6 3 10 7 14"></polyline>
+                      <polyline points="13 6 17 10 13 14"></polyline>
+                    </svg>
+                  </span>
+                </div>
+
+                <!-- Accessible Full-Overlay Range Input -->
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  id="wd-compare-range"
+                  class="wd-compare-range"
+                  aria-label="Compare original photo and segmented output"
+                >
+              </div>
+
+              <div class="fc-caption-box wd-telemetry-box">
+                <div class="fc-caption-box__head">
+                  <strong>ISNetDIS · 1024&times;1024 &rarr; RGBA</strong>
+                  <span class="fc-caption-box__counter" id="wd-split-readout">50%</span>
+                </div>
+                <div class="wd-telemetry-row">
+                  <span class="wd-chip">
+                    <span class="wd-chip__key" data-i18n="modal.wd.chipCat">Class</span>
+                    <span class="wd-chip__val" data-i18n="modal.wd.chipCatVal">Shirt</span>
+                  </span>
+                  <span class="wd-chip">
+                    <span class="wd-swatch-dot" style="--swatch: #7c947b;" aria-hidden="true"></span>
+                    <span class="wd-chip__val" data-i18n="modal.wd.chipColorVal">Sage Green</span>
+                  </span>
+                  <span class="wd-chip">
+                    <span class="wd-chip__val wd-chip__val--mono">POST /analyze</span>
+                  </span>
+                </div>
+                <p data-i18n="modal.wd.segHint">
+                  Drag the divider to compare the raw closet photo against the real IS-Net RGBA cutout.
+                </p>
+              </div>
+            </div>
+
+            <!-- Lab View 2: Live Interactive Rule-Based Outfit Recommender -->
+            <div class="wd-lab-view" id="wd-lab-recommendation" hidden>
+              <div class="wd-engine-card">
+                <div class="wd-engine-head">
+                  <span class="wd-engine-title" data-i18n="modal.wd.engineTitle">Itten Harmony Simulator</span>
+                  <span class="wd-engine-badge" id="wd-outfit-counter">01 / 04</span>
+                </div>
+
+                <div class="wd-engine-controls">
+                  <div class="wd-control-group">
+                    <span class="wd-control-label" data-i18n="modal.wd.seasonLabel">Season</span>
+                    <div class="wd-pill-row" id="wd-season-pills" role="group" aria-label="Season">
+                      <button type="button" class="wd-pill is-active" data-wd-season="summer" data-i18n="modal.wd.sSummer">Summer</button>
+                      <button type="button" class="wd-pill" data-wd-season="spring" data-i18n="modal.wd.sSpring">Spring</button>
+                      <button type="button" class="wd-pill" data-wd-season="autumn" data-i18n="modal.wd.sAutumn">Autumn</button>
+                      <button type="button" class="wd-pill" data-wd-season="winter" data-i18n="modal.wd.sWinter">Winter</button>
+                    </div>
+                  </div>
+
+                  <div class="wd-control-group">
+                    <span class="wd-control-label" data-i18n="modal.wd.occasionLabel">Occasion</span>
+                    <div class="wd-pill-row" id="wd-occasion-pills" role="group" aria-label="Occasion">
+                      <button type="button" class="wd-pill is-active" data-wd-occasion="casual" data-i18n="modal.wd.oCasual">Casual</button>
+                      <button type="button" class="wd-pill" data-wd-occasion="formal" data-i18n="modal.wd.oFormal">Formal</button>
+                      <button type="button" class="wd-pill" data-wd-occasion="date" data-i18n="modal.wd.oDate">Date</button>
+                      <button type="button" class="wd-pill" data-wd-occasion="sport" data-i18n="modal.wd.oSport">Sport</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dynamically Rendered Outfit Pieces -->
+                <div class="wd-outfit-grid" id="wd-outfit-grid" aria-live="polite"></div>
+
+                <!-- Pairwise Itten Harmony Proof -->
+                <div class="wd-harmony-bar" id="wd-harmony-bar"></div>
+
+                <button type="button" class="wd-generate-btn" id="wd-generate-btn">
+                  <span data-i18n="modal.wd.generateBtn">Generate Compatible Outfit</span>
+                  <span aria-hidden="true">&#x21bb;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Project Overview, My Contributions Spotlight & System Pipeline -->
+          <div class="fc-details-pane">
+            <!-- General Project Overview -->
+            <div class="fc-section">
+              <span class="fc-section__eyebrow" data-i18n="modal.wd.overviewLabel">PROJECT OVERVIEW</span>
+              <p class="fc-lead" data-i18n="modal.wd.overview">
+                Developed as a Computer Engineering capstone project at METU in a 4-person team, Wardrobe App is an AI-powered digital closet assistant. Users photograph their clothing items to automatically strip backgrounds, classify garment types and colors, browse wardrobe analytics, and receive personalized daily outfit combinations tailored to weather, season, and occasion.
+              </p>
+
+              <div class="fc-stats-row">
+                <div class="fc-stat">
+                  <span class="fc-stat__val">ISNetDIS</span>
+                  <span class="fc-stat__lbl" data-i18n="modal.wd.statSeg">PyTorch Segmentation</span>
+                </div>
+                <div class="fc-stat">
+                  <span class="fc-stat__val">CIEDE2000</span>
+                  <span class="fc-stat__lbl" data-i18n="modal.wd.statLab">CIE Lab Color Match</span>
+                </div>
+                <div class="fc-stat">
+                  <span class="fc-stat__val" data-i18n="modal.wd.statColorsVal">20 Colors</span>
+                  <span class="fc-stat__lbl" data-i18n="modal.wd.statColors">Itten Harmony Matrix</span>
+                </div>
+                <div class="fc-stat">
+                  <span class="fc-stat__val">4 &times; 7</span>
+                  <span class="fc-stat__lbl" data-i18n="modal.wd.statContext">Season &times; Occasion</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Explicit Spotlight on Kutay's 2 Core Modules (syncs with Left Lab!) -->
+            <div class="fc-section">
+              <div class="fc-section__head">
+                <div class="wd-contrib-heading">
+                  <span class="fc-section__eyebrow" data-i18n="modal.wd.contribLabel">MY ROLE &amp; CONTRIBUTIONS</span>
+                  <span class="wd-contrib-note" data-i18n="modal.wd.contribSub">Modules I designed &amp; built</span>
+                </div>
+                <div class="fc-role-tabs" role="tablist" aria-label="My contributions in Wardrobe App">
+                  <button
+                    type="button"
+                    class="fc-role-tab is-active"
+                    data-wd-module="segmentation"
+                    role="tab"
+                    aria-selected="true"
+                    data-i18n="modal.wd.modSeg"
+                  >Segmentation</button>
+                  <button
+                    type="button"
+                    class="fc-role-tab"
+                    data-wd-module="recommendation"
+                    role="tab"
+                    aria-selected="false"
+                    data-i18n="modal.wd.modRec"
+                  >Rule-Based Recommendation</button>
+                </div>
+              </div>
+
+              <div class="fc-role-panel" id="wd-module-panel"></div>
+            </div>
+
+            <!-- End-to-End System Pipeline -->
+            <div class="fc-section">
+              <span class="fc-section__eyebrow" data-i18n="modal.wd.pipelineLabel">END-TO-END SYSTEM ARCHITECTURE</span>
+              <div class="fc-feature-grid">
+                <div class="fc-feature-card">
+                  <h4 data-i18n="modal.wd.p1Title">01 · Upload &amp; Background Removal</h4>
+                  <p data-i18n="modal.wd.p1Desc">Users capture or upload garment photos from mobile; the FastAPI service runs IS-Net inference to return a clean transparent RGBA garment cutout.</p>
+                </div>
+                <div class="fc-feature-card">
+                  <h4 data-i18n="modal.wd.p2Title">02 · Classification &amp; Color Extraction</h4>
+                  <p data-i18n="modal.wd.p2Desc">The foreground cutout feeds EfficientNet-B0 (10 garment categories) and 3-cluster K-Means color detection so users can confirm tags, season, and style.</p>
+                </div>
+                <div class="fc-feature-card">
+                  <h4 data-i18n="modal.wd.p3Title">03 · Color-Theory Outfit Engine</h4>
+                  <p data-i18n="modal.wd.p3Desc">The Flask recommendation service maps colors in CIE Lab space via CIEDE2000 and checks pairwise Johannes Itten rules to generate fresh non-repeating outfits.</p>
+                </div>
+                <div class="fc-feature-card">
+                  <h4 data-i18n="modal.wd.p4Title">04 · Digital Closet &amp; Analytics</h4>
+                  <p data-i18n="modal.wd.p4Desc">Backed by AWS storage and Google authentication, users browse categorized wardrobes, save outfits, and inspect usage &amp; color distribution analytics.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generic Project Overview View (for SoccerMatch until detailed assets arrive) -->
+      <div class="project-modal__content project-modal__content--simple" id="modal-view-simple" hidden>
+        <div class="simple-modal-body" id="simple-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/about.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

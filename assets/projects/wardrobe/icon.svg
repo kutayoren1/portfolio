@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="wd-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2333"/>
+      <stop offset="100%" stop-color="#0F1117"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#wd-bg)"/>
+  <!-- Segmentation corner brackets -->
+  <path d="M12 20V14C12 12.8954 12.8954 12 14 12H20" stroke="#76D7A4" stroke-width="2" stroke-linecap="round"/>
+  <path d="M52 20V14C52 12.8954 51.1046 12 50 12H44" stroke="#76D7A4" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12 44V50C12 51.1046 12.8954 52 14 52H20" stroke="#76D7A4" stroke-width="2" stroke-linecap="round"/>
+  <path d="M52 44V50C52 51.1046 51.1046 52 50 52H44" stroke="#76D7A4" stroke-width="2" stroke-linecap="round"/>
+  <!-- Minimalist hanger -->
+  <path d="M28.5 22.5C28.5 20.567 30.067 19 32 19C33.933 19 35.5 20.567 35.5 22.5C35.5 24.05 34.48 25.36 33.08 25.82C32.45 26.03 32 26.6 32 27.27V29" stroke="#F3F4F6" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M32 29L48.5 39.2C49.7 39.94 49.18 41.8 47.76 41.8H16.24C14.82 41.8 14.3 39.94 15.5 39.2L32 29Z" stroke="#6366F1" stroke-width="2.4" stroke-linejoin="round" fill="rgba(99, 102, 241, 0.18)"/>
+  <!-- Scan line accent -->
+  <line x1="17" y1="35.5" x2="47" y2="35.5" stroke="#76D7A4" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.8"/>
+</svg>
