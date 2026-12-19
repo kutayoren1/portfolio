@@ -822,6 +822,12 @@
     renderActiveProject();
     modalEl.hidden = false;
     document.body.style.overflow = "hidden";
+    [viewFizyoEl, viewWardrobeEl, viewSimpleEl].forEach((v) => {
+      if (v) v.scrollTop = 0;
+    });
+    modalEl.querySelectorAll(".fc-details-pane").forEach((p) => {
+      p.scrollTop = 0;
+    });
     modalCloseBtn?.focus();
   }
 
