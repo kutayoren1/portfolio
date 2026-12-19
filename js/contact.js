@@ -1,6 +1,6 @@
 (() => {
   const TARGET_EMAIL = "alperkutay.oren@gmail.com";
-  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${TARGET_EMAIL}`;
+  const CONTACT_ENDPOINT = "/api/contact";
 
   const formEl = document.getElementById("contact-form");
   const submitBtn = document.getElementById("contact-submit-btn");
@@ -198,25 +198,23 @@
       }
 
       try {
-        const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        const res = await fetch(CONTACT_ENDPOINT, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
           body: JSON.stringify({
-            _subject: `${t().mailSubjectPrefix} — ${payload.name}`,
-            _template: "table",
-            _replyto: payload.email,
-            "Ad Soyad / Name": payload.name,
-            "E-posta / Email": payload.email,
-            "Telefon / Phone": payload.phone || "-",
-            "Açıklama / Message": payload.message,
+            name: payload.name,
+            email: payload.email,
+            phone: payload.phone,
+            message: payload.message,
+            _honey: payload.honey,
           }),
         });
 
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.success === "false") {
+        if (!res.ok || data.ok !== true) {
           throw new Error("Delivery failed");
         }
 
